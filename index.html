@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Social layer for Brella: a concept</title>
+<meta name="description" content="A working concept: an event social wall, scheduled posts and a sponsor report, built on the Juicer API.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p class="concept">Concept built for Brella on the Juicer API by Gabriel Tchumburidze. Not an official Brella or Juicer product.</p>
+<header class="top">
+  <strong id="eventName"></strong>
+  <nav role="tablist" aria-label="Sections">
+    <button role="tab" id="t-wall" aria-controls="wall">Wall</button>
+    <button role="tab" id="t-publish" aria-controls="publish">Schedule</button>
+    <button role="tab" id="t-report" aria-controls="report">Sponsor report</button>
+    <button role="tab" id="t-case" aria-controls="case">Why Brella</button>
+  </nav>
+</header>
+<p class="notice" id="sampleNote" hidden>You're looking at sample data. The event, people and companies here are made up.</p>
+
+<main>
+<section id="wall" role="tabpanel" aria-labelledby="t-wall">
+  <aside class="sign">
+    <h1 id="hashtag"></h1>
+    <p id="wallCount"></p>
+    <div class="filters" id="filters" role="group" aria-label="Filter by network"></div>
+    <button class="btn" id="fullscreen">Open on venue screen</button>
+    <button class="btn plain" id="moderate" aria-pressed="false">Moderate posts</button>
+    <p class="small" id="modHint" hidden>Hide anything you don't want on the big screen. Hidden posts also leave the sponsor report.</p>
+    <button class="btn plain" id="restore" hidden></button>
+  </aside>
+  <div class="posts" id="posts"></div>
+</section>
+
+<section id="publish" role="tabpanel" aria-labelledby="t-publish" hidden>
+  <div class="cols">
+    <form id="composer">
+      <h2>Schedule a post</h2>
+      <label for="tpl">Start from</label>
+      <select id="tpl"></select>
+      <label for="text">Post</label>
+      <textarea id="text" rows="6" required></textarea>
+      <fieldset><legend>Publish to</legend><div id="nets" class="checks"></div></fieldset>
+      <label for="when">When</label>
+      <input type="datetime-local" id="when" required>
+      <p class="error" id="formError" role="alert"></p>
+      <button class="btn" type="submit">Schedule post</button>
+      <p class="small">Nothing leaves this page. In production this calls Juicer's publishing API with the organizer's connected channels.</p>
+    </form>
+    <div>
+      <h2>Coming up</h2>
+      <ol id="queue" class="queue"></ol>
+      <details><summary>Show the API request for the last post</summary><pre id="payload"></pre></details>
+    </div>
+  </div>
+</section>
+
+<section id="report" role="tabpanel" aria-labelledby="t-report" hidden>
+  <div class="reporthead"><div><h2 id="reportTitle"></h2><p id="reportLead" class="lead"></p></div>
+  <button class="btn" id="print">Print or save as PDF</button></div>
+  <h3>Who got talked about</h3>
+  <div class="scroll"><table id="sponsors"><thead><tr><th>Company</th><th class="n">Posts</th><th>Share of posts</th><th class="n">Interactions</th></tr></thead><tbody></tbody></table></div>
+  <p class="small">A post counts when it names the company. Interactions are likes, comments and shares on those posts.</p>
+  <div class="cols">
+    <div><h3>Posts by network</h3><table id="byNet" class="bars"><tbody></tbody></table></div>
+    <div><h3>Posts by day</h3><table id="byDay" class="bars"><tbody></tbody></table></div>
+  </div>
+  <h3>Posts that did best</h3>
+  <ol id="best" class="best"></ol>
+</section>
+
+<section id="case" role="tabpanel" aria-labelledby="t-case" hidden>
+  <div class="prose">
+    <h2>Brella organizers already want this. Today they get it from someone else.</h2>
+    <p>Brella's <a href="https://help.brella.io/en/organizers/embed-a-social-media-feed-through-walls.io" target="_blank" rel="noopener">help center</a> tells organizers who want a social feed to sign up for Walls.io, build a wall there, then paste the link into Brella as a custom page. That's a second vendor and a second login, and if the organizer wants a paid plan, they buy it from Walls.io. (Article dated September 2023.)</p>
+    <p>With Juicer underneath, the same thing can be a Brella feature, under Brella's name.</p>
+  </div>
+  <div class="scroll"><table class="compare">
+    <thead><tr><th></th><th>Today, through Walls.io</th><th>Built into Brella on Juicer</th></tr></thead>
+    <tbody>
+      <tr><th>Setup</th><td>Separate account, then paste a link</td><td>Type a hashtag in the event settings</td></tr>
+      <tr><th>Whose product it is</th><td>Walls.io</td><td>Brella, white label</td></tr>
+      <tr><th>Who can charge for it</th><td>Walls.io</td><td>Brella, as an event add-on</td></tr>
+      <tr><th>Sponsor proof</th><td>Lives outside Brella</td><td>Sits next to the meeting data sponsors already get</td></tr>
+    </tbody>
+  </table></div>
+  <h3>Does it pay for itself?</h3>
+  <div class="calc">
+    <label for="price">Add-on price per event <output id="priceOut"></output></label>
+    <input type="range" id="price" min="100" max="1500" step="50" value="400">
+    <label for="events">Events using it each month <output id="eventsOut"></output></label>
+    <input type="range" id="events" min="1" max="100" step="1" value="15">
+    <p class="verdict" id="verdict" aria-live="polite"></p>
+    <p class="small" id="calcNote"></p>
+  </div>
+</section>
+</main>
+<div id="toast" role="status"></div>
+<script src="data/wall.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
