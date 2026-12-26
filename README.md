@@ -23,6 +23,4 @@ py sync.py pull "#CES2027" --platforms Instagram,TikTok --event "CES 2027" --tra
 
 `pull` shows the credit cost and asks before spending. Posts are saved locally, so reloading the page costs nothing. Use `py sync.py list` and `py sync.py hide 3 7` to clean up the wall.
 
-The key stays on your machine. The published page only contains saved posts.
 
-Not affiliated with Brella or Juicer. Built with Claude.
